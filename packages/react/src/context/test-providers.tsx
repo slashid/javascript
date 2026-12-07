@@ -31,6 +31,7 @@ export const TestSlashIDProvider: React.FC<TestProviderProps> = ({
   __syncExternalState = async () => undefined,
   __orgSwitchingState = { state: "idle" },
   __oid,
+  __ssoRedirectTarget,
 }) => {
   const [internalUser, setInternalUser] = React.useState(user);
   const eventBufferRef = React.useRef<EventBuffer | null>(null);
@@ -90,6 +91,7 @@ export const TestSlashIDProvider: React.FC<TestProviderProps> = ({
       __syncExternalState,
       __orgSwitchingState,
       __oid,
+      __ssoRedirectTarget,
     }),
     [
       sid,
@@ -105,6 +107,7 @@ export const TestSlashIDProvider: React.FC<TestProviderProps> = ({
       __syncExternalState,
       __orgSwitchingState,
       __oid,
+      __ssoRedirectTarget,
     ]
   );
 

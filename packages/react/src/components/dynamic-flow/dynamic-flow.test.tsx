@@ -322,6 +322,43 @@ describe("#DynamicFlow", () => {
     );
   });
 
+  test("the SSO attempt carries the provider's SSO return address", async () => {
+    const logInMock = vi.fn(() => new Promise<User | undefined>(() => {}));
+    const user = userEvent.setup();
+
+    render(
+      <TestSlashIDProvider
+        sdkState="ready"
+        logIn={logInMock}
+        __ssoRedirectTarget="https://portal.test/login/redirect"
+      >
+        <ConfigurationProvider factors={[{ method: "email_link" }]}>
+          <DynamicFlow
+            attemptSSO
+            getFactors={() => [{ method: "email_link" }] as Factor[]}
+          />
+        </ConfigurationProvider>
+      </TestSlashIDProvider>
+    );
+
+    inputEmail("user@acme.test");
+    await user.click(screen.getByTestId("sid-form-initial-submit-button"));
+
+    await expect(
+      screen.findByTestId("sid-form-authenticating-state")
+    ).resolves.toBeInTheDocument();
+    expect(logInMock).toHaveBeenCalledWith(
+      {
+        factor: {
+          method: "hook",
+          options: { redirect_target: "https://portal.test/login/redirect" },
+        },
+        handle: { type: "email_address", value: "user@acme.test" },
+      },
+      { middleware: undefined }
+    );
+  });
+
   const hookUnresolved = () =>
     Errors.createSlashIDError({
       name: Errors.ERROR_NAMES.hookFactorUnresolved,

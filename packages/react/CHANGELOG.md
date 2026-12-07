@@ -1,5 +1,11 @@
 # @slashid/react
 
+## 1.38.0
+
+### Minor Changes
+
+- Add the internal \_\_ssoRedirectTarget prop
+
 ## 1.37.0
 
 ### Minor Changes

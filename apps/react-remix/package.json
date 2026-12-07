@@ -1,6 +1,6 @@
 {
   "name": "react-remix",
-  "version": "0.1.83",
+  "version": "0.1.84",
   "private": true,
   "sideEffects": false,
   "scripts": {

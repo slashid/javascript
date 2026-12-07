@@ -1,5 +1,13 @@
 # react-remix
 
+## 0.1.84
+
+### Patch Changes
+
+- Updated dependencies
+  - @slashid/react@1.38.0
+  - demo-form@0.0.97
+
 ## 0.1.83
 
 ### Patch Changes

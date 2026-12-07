@@ -1,7 +1,8 @@
 import { render, waitFor, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { SlashIDProviderImplementation } from "./slash-id-context";
-import { MockSlashID } from "../components/test-utils";
-import type { SlashIDOptions } from "@slashid/slashid";
+import { MockSlashID, testToken } from "../components/test-utils";
+import { User, type SlashIDOptions } from "@slashid/slashid";
 import { useSlashID } from "../hooks/use-slash-id";
 
 describe("Lifecycle methods", () => {
@@ -90,6 +91,55 @@ describe("__oid", () => {
 
     await waitFor(() => {
       expect(screen.getByTestId("oid")).toHaveTextContent("boot-oid");
+    });
+  });
+});
+
+function SwitchTo({ oid }: { oid: string }) {
+  const { sdkState, __switchOrganizationInContext } = useSlashID();
+  if (sdkState !== "ready") return null;
+  return (
+    <button onClick={() => __switchOrganizationInContext({ oid })}>
+      switch
+    </button>
+  );
+}
+
+describe("__ssoRedirectTarget", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("is sent with an org switch", async () => {
+    const getTokenForOrganization = vi
+      .spyOn(User.prototype, "getTokenForOrganization")
+      .mockResolvedValue(testToken);
+    const createSlashID = (options: SlashIDOptions) => {
+      const mockSid = new MockSlashID(options);
+      mockSid.getUserFromURL = vi.fn().mockResolvedValue(null);
+      return mockSid;
+    };
+
+    render(
+      <SlashIDProviderImplementation
+        createSlashID={createSlashID}
+        oid="boot-oid"
+        initialToken={testToken}
+        analyticsEnabled={false}
+        tokenStorage="memory"
+        __skipTokenValidation
+        __ssoRedirectTarget="https://portal.test/login/redirect"
+      >
+        <SwitchTo oid="manager-oid" />
+      </SlashIDProviderImplementation>
+    );
+
+    await userEvent.click(await screen.findByRole("button"));
+
+    await waitFor(() => {
+      expect(getTokenForOrganization).toHaveBeenCalledWith("manager-oid", {
+        redirectTarget: "https://portal.test/login/redirect",
+      });
     });
   });
 });

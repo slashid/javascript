@@ -95,6 +95,12 @@ export interface SlashIDProviderProps {
    * It won't issue API calls to validate the token before using it.
    */
   __skipTokenValidation?: boolean;
+  /**
+   * Undocumented & private - do not use!
+   * Where the browser returns from SlashID's Console SSO, on sign-in and on an org switch.
+   * SlashID rejects an address it has not registered.
+   */
+  __ssoRedirectTarget?: string;
   children: ReactNode;
 }
 
@@ -136,6 +142,7 @@ export interface ISlashIDContext {
   __orgSwitchingState: OrgSwitchingState;
   /** Internal. The org the provider currently authenticates and stores tokens for. */
   __oid?: string;
+  __ssoRedirectTarget?: string;
 }
 
 export const initialContextValue: ISlashIDContext = {
@@ -154,6 +161,7 @@ export const initialContextValue: ISlashIDContext = {
   __syncExternalState: async () => undefined,
   __orgSwitchingState: { state: "idle" },
   __oid: undefined,
+  __ssoRedirectTarget: undefined,
 };
 
 export const SlashIDContext =
@@ -205,6 +213,7 @@ export function SlashIDProviderImplementation({
   themeProps,
   createSlashID,
   __skipTokenValidation = false,
+  __ssoRedirectTarget,
   children,
 }: SlashIDProviderImplementationProps) {
   const [oid, setOid] = useState(initialOid);
@@ -302,7 +311,9 @@ export function SlashIDProviderImplementation({
         newToken = newOidToken;
       } else {
         raiseOrgSwitchingFlag();
-        newToken = await user.getTokenForOrganization(newOid);
+        newToken = await user.getTokenForOrganization(newOid, {
+          redirectTarget: __ssoRedirectTarget,
+        });
       }
 
       const newUser = new User(newToken, sidRef.current);
@@ -316,7 +327,7 @@ export function SlashIDProviderImplementation({
 
       return new User(newToken, sidRef.current);
     },
-    [oid, user, validateToken]
+    [oid, user, validateToken, __ssoRedirectTarget]
   );
 
   const storeAnonymousUser = useCallback(
@@ -724,6 +735,7 @@ export function SlashIDProviderImplementation({
         __syncExternalState,
         __orgSwitchingState: orgSwitchingState,
         __oid: oid,
+        __ssoRedirectTarget,
       };
     }
 
@@ -743,9 +755,11 @@ export function SlashIDProviderImplementation({
       __syncExternalState,
       __orgSwitchingState: orgSwitchingState,
       __oid: oid,
+      __ssoRedirectTarget,
     };
   }, [
     oid,
+    __ssoRedirectTarget,
     state,
     user,
     anonymousUser,

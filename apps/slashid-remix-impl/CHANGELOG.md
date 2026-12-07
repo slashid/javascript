@@ -1,5 +1,11 @@
 # my-remix-app
 
+## 0.0.41
+
+### Patch Changes
+
+- @slashid/remix@0.2.37
+
 ## 0.0.40
 
 ### Patch Changes

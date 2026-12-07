@@ -1,6 +1,6 @@
 {
   "name": "@slashid/remix",
-  "version": "0.2.36",
+  "version": "0.2.37",
   "private": false,
   "publishConfig": {
     "access": "public"
@@ -10,7 +10,7 @@
   "module": "dist/main.js",
   "dependencies": {
     "@slashid/react": "workspace:*",
-    "@slashid/slashid": "3.32.0",
+    "@slashid/slashid": "3.33.1",
     "jose": "^5.2.0",
     "url-join": "^5.0.0"
   },
