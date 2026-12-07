@@ -44,7 +44,9 @@
     "overrides": {
       "prismjs": "1.30.0",
       "@babel/runtime": "7.26.10",
-      "@babel/helpers": "7.26.10"
+      "@babel/helpers": "7.26.10",
+      "@types/react": "18.2.37",
+      "@types/react-dom": "18.2.15"
     }
   }
 }
