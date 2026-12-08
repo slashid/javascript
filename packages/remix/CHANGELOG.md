@@ -1,5 +1,12 @@
 # @slashid/remix
 
+## 0.2.37
+
+### Patch Changes
+
+- Updated dependencies
+  - @slashid/react@1.38.0
+
 ## 0.2.36
 
 ### Patch Changes

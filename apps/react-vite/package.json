@@ -1,7 +1,7 @@
 {
   "name": "react-vite",
   "private": true,
-  "version": "0.0.103",
+  "version": "0.0.104",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -16,8 +16,8 @@
     "demo-form": "workspace:*"
   },
   "devDependencies": {
-    "@types/react": "^18.0.22",
-    "@types/react-dom": "^18.0.7",
+    "@types/react": "18.2.37",
+    "@types/react-dom": "18.2.15",
     "@vitejs/plugin-react": "^4.2.1",
     "vite": "^5.2.11",
     "tsconfig": "workspace:*"

@@ -1,5 +1,12 @@
 # demo-form
 
+## 0.0.97
+
+### Patch Changes
+
+- Updated dependencies
+  - @slashid/react@1.38.0
+
 ## 0.0.96
 
 ### Patch Changes

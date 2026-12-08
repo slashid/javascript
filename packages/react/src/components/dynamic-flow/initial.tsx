@@ -8,6 +8,7 @@ import { Logo } from "../form/initial/logo";
 import { SSOProviders } from "../form/initial/sso";
 import { Text } from "../text";
 import { useConfiguration } from "../../hooks/use-configuration";
+import { useSlashID } from "../../hooks/use-slash-id";
 import { FactorSSO, Handle, LoginOptions } from "../../domain/types";
 import {
   hasSSOAndNonSSOFactors,
@@ -37,6 +38,7 @@ export const Initial = ({
   getFactors,
   attemptSSO,
 }: Props) => {
+  const { __ssoRedirectTarget } = useSlashID();
   const [state, dispatch] = useReducer(reducer, flowState.resumedHandle, init);
   const previousFlowState = useRef(flowState);
 
@@ -49,8 +51,16 @@ export const Initial = ({
 
   useEffect(() => {
     if (state.step !== "attempting_sso") return;
-    handleSubmit({ method: "hook" }, state.handle);
-  }, [state, handleSubmit]);
+    handleSubmit(
+      __ssoRedirectTarget
+        ? {
+            method: "hook",
+            options: { redirect_target: __ssoRedirectTarget },
+          }
+        : { method: "hook" },
+      state.handle
+    );
+  }, [state, handleSubmit, __ssoRedirectTarget]);
 
   useEffect(() => {
     if (state.step !== "resolving_factors") return;

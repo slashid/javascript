@@ -1,6 +1,6 @@
 {
   "name": "demo-form",
-  "version": "0.0.96",
+  "version": "0.0.97",
   "private": true,
   "type": "module",
   "module": "./dist/demo-form.es.js",
@@ -17,14 +17,14 @@
   "dependencies": {
     "@radix-ui/react-dropdown-menu": "^0.1.6",
     "@slashid/react": "workspace:*",
-    "@slashid/slashid": "3.30.0",
+    "@slashid/slashid": "3.33.1",
     "next": "13.0.2",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-phone-input-2": "^2.15.1"
   },
   "devDependencies": {
-    "@types/react": "18.3.3",
+    "@types/react": "18.2.37",
     "@vitejs/plugin-react": "^4.2.1",
     "tsconfig": "workspace:*",
     "vite": "^5.2.11",

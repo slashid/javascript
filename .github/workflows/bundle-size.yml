@@ -7,20 +7,15 @@ on:
 jobs:
   bundle-size:
     runs-on: ubuntu-22.04
-    strategy:
-      matrix:
-        node-version: [20.9.0]
-
     steps:
       - uses: actions/checkout@v3
       - uses: pnpm/action-setup@v2
         with:
           version: 8
 
-      - name: Use Node.js ${{ matrix.node-version }}
+      - name: Use Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: ${{ matrix.node-version }}
           cache: "pnpm"
           node-version-file: ".nvmrc"
           registry-url: "https://registry.npmjs.org/"

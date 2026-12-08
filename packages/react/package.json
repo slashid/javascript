@@ -1,6 +1,6 @@
 {
   "name": "@slashid/react",
-  "version": "1.37.0",
+  "version": "1.38.0",
   "private": false,
   "publishConfig": {
     "access": "public"
@@ -60,16 +60,14 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^8.0.2",
-    "@slashid/slashid": "3.32.0",
-    "@storybook/addon-essentials": "7.6.19",
-    "@storybook/addon-interactions": "7.4.0",
-    "@storybook/addon-links": "7.4.0",
-    "@storybook/addon-onboarding": "^1.0.8",
-    "@storybook/addon-storysource": "7.4.0",
-    "@storybook/blocks": "7.4.0",
-    "@storybook/react": "7.4.0",
-    "@storybook/react-vite": "7.4.0",
-    "@storybook/testing-library": "^0.2.0",
+    "@slashid/slashid": "3.33.1",
+    "@storybook/addon-essentials": "7.6.24",
+    "@storybook/addon-interactions": "7.6.24",
+    "@storybook/addon-links": "7.6.24",
+    "@storybook/addon-storysource": "7.6.24",
+    "@storybook/blocks": "7.6.24",
+    "@storybook/react": "7.6.24",
+    "@storybook/react-vite": "7.6.24",
     "@testing-library/dom": "^8.19.0",
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^13.4.0",
@@ -87,7 +85,7 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "semver": "^7.5.4",
-    "storybook": "7.6.9",
+    "storybook": "7.6.24",
     "tsconfig": "workspace:*",
     "vite": "^5.2.11",
     "vitest": "^1.6.0",
@@ -95,7 +93,7 @@
     "yalc": "1.0.0-pre.53"
   },
   "peerDependencies": {
-    "@slashid/slashid": ">= 3.32.0",
+    "@slashid/slashid": ">= 3.33.0",
     "react": ">=16",
     "react-dom": ">=16"
   }
